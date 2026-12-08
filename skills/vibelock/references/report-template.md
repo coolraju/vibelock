@@ -3,7 +3,7 @@
 Use this structure. Keep it short and lead with what matters most.
 
 ```markdown
-# Ship Safe report: <app name>
+# vibelock report: <app name>
 
 **Verdict:** 🔴 Not ready to launch / 🟡 Launch after fixing High issues / 🟢 Looks good
 

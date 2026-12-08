@@ -1,9 +1,9 @@
 ---
-name: ship-safe
+name: vibelock
 description: Pre-launch security check for apps built with AI or "vibe coding" (Cursor, Lovable, Bolt, Replit, v0, Claude Code). Finds leaked API keys, open Supabase/Firebase databases, missing auth and permission checks, exposed .env and source map files, and other common launch mistakes, then explains fixes in plain language. Use when the user says "is my app safe", "security check", "before I launch", "review my app for security", "did I leak any keys", or asks to audit a project they own.
 ---
 
-# Ship Safe
+# vibelock
 
 A security check to run before an AI-built app goes live. It targets the mistakes that cause most real breaches in these apps: secrets in browser code, databases open to anyone, and missing permission checks.
 

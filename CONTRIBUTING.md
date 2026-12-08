@@ -4,10 +4,10 @@ Thanks for helping make AI-built apps safer.
 
 ## Ways to help
 
-- **Add a scanner check:** a new rule in `skills/ship-safe/scripts/quick_scan.py`
+- **Add a scanner check:** a new rule in `skills/vibelock/scripts/quick_scan.py`
 - **Reduce false positives:** if the scanner flagged safe code, open an issue with a minimal example
 - **Add a stack:** reference notes and checks for an auth provider or database we don't cover yet
-- **Improve the explanations** in `skills/ship-safe/references/`
+- **Improve the explanations** in `skills/vibelock/references/`
 
 ## Adding a scanner check
 

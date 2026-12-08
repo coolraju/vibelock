@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ship-safe quick scanner.
+"""vibelock quick scanner.
 
 Finds common security mistakes in AI-built ("vibe-coded") web apps:
 leaked secrets, open database rules, missing row-level security,
@@ -378,7 +378,7 @@ class Scanner:
 # -------------------------------------------------------------------- output
 def print_report(scanner: Scanner, findings: list[Finding]):
     counts = {s: sum(1 for f in findings if f.severity == s) for s in SEVERITIES}
-    print(f"ship-safe quick scan: {scanner.root}")
+    print(f"vibelock quick scan: {scanner.root}")
     print(f"Files scanned: {scanner.files_scanned}")
     print("Findings: " + "  ".join(f"{SEV_ICON[s]} {s}: {counts[s]}" for s in SEVERITIES))
     print()
@@ -398,7 +398,7 @@ def print_report(scanner: Scanner, findings: list[Finding]):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="ship-safe quick security scan for AI-built apps")
+    ap = argparse.ArgumentParser(description="vibelock quick security scan for AI-built apps")
     ap.add_argument("path", nargs="?", default=".", help="project folder (default: current folder)")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     ap.add_argument("--fail-on", default="high", choices=SEVERITIES + ["none"],

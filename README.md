@@ -1,16 +1,16 @@
-# vibe-guard
+# vibelock
 
-**Security skills for AI-built apps.** Check your Cursor, Lovable, Bolt, Replit, v0 or Claude Code app before you launch it.
+**Lock your vibe-coded app before you launch.** Check your Cursor, Lovable, Bolt, Replit, v0 or Claude Code app before you launch it.
 
-AI tools can build a working app in an afternoon. They also often leave secret keys in browser code, open the database to anyone, and skip permission checks. vibe-guard gives Claude a security checklist and a scanner so it can find these problems and explain how to fix them in plain language.
+AI tools can build a working app in an afternoon. They also often leave secret keys in browser code, open the database to anyone, and skip permission checks. vibelock gives Claude a security checklist and a scanner so it can find these problems and explain how to fix them in plain language.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [ship-safe](skills/ship-safe/SKILL.md) | Pre-launch security check: leaked keys, open Supabase/Firebase databases, missing auth and ownership checks, exposed `.env` and source maps, injection, CORS, rate limits |
+| [vibelock](skills/vibelock/SKILL.md) | Pre-launch security check: leaked keys, open Supabase/Firebase databases, missing auth and ownership checks, exposed `.env` and source maps, injection, CORS, rate limits |
 
-## What ship-safe checks
+## What vibelock checks
 
 | Area | Examples |
 |---|---|
@@ -25,16 +25,16 @@ AI tools can build a working app in an afternoon. They also often leave secret k
 ### Claude Code
 
 ```bash
-git clone https://github.com/coolraju/vibe-guard.git
+git clone https://github.com/coolraju/vibelock.git
 mkdir -p ~/.claude/skills
-cp -r vibe-guard/skills/ship-safe ~/.claude/skills/
+cp -r vibelock/skills/vibelock ~/.claude/skills/
 ```
 
 To use it in one project only, copy it into that project's `.claude/skills/` folder instead.
 
 ### Claude apps (web and desktop)
 
-Zip the `skills/ship-safe` folder and upload it in the app's skills settings, if your plan and organization allow custom skills.
+Zip the `skills/vibelock` folder and upload it in the app's skills settings, if your plan and organization allow custom skills.
 
 ## Use
 
@@ -53,8 +53,8 @@ Claude runs the scanner, reviews the code by hand for logic problems the scanner
 The bundled scanner works on its own. It needs Python 3.8+ and has no dependencies:
 
 ```bash
-python3 skills/ship-safe/scripts/quick_scan.py path/to/your-app
-python3 skills/ship-safe/scripts/quick_scan.py path/to/your-app --json
+python3 skills/vibelock/scripts/quick_scan.py path/to/your-app
+python3 skills/vibelock/scripts/quick_scan.py path/to/your-app --json
 ```
 
 It exits with code `1` when it finds a high or critical issue, so you can use it in CI. Change this with `--fail-on critical|high|medium|low|none`.
@@ -62,7 +62,7 @@ It exits with code `1` when it finds a high or critical issue, so you can use it
 Example output on the included demo app:
 
 ```
-ship-safe quick scan: examples/vulnerable-app
+vibelock quick scan: examples/vulnerable-app
 Findings: 🔴 critical: 4  🟠 high: 8  🟡 medium: 3  ⚪ low: 0
 
 == 🔴 CRITICAL ==
@@ -82,8 +82,8 @@ Secrets are always masked in the output.
 ```yaml
 - uses: actions/checkout@v4
 - run: |
-    git clone --depth 1 https://github.com/coolraju/vibe-guard.git /tmp/vibe-guard
-    python3 /tmp/vibe-guard/skills/ship-safe/scripts/quick_scan.py .
+    git clone --depth 1 https://github.com/coolraju/vibelock.git /tmp/vibelock
+    python3 /tmp/vibelock/skills/vibelock/scripts/quick_scan.py .
 ```
 
 ## Try it
@@ -91,7 +91,7 @@ Secrets are always masked in the output.
 [`examples/vulnerable-app`](examples/vulnerable-app) is a small app with 15 deliberately planted problems. **All keys and passwords in it are fake.**
 
 ```bash
-python3 skills/ship-safe/scripts/quick_scan.py examples/vulnerable-app
+python3 skills/vibelock/scripts/quick_scan.py examples/vulnerable-app
 ```
 
 ## Limits

@@ -1,4 +1,4 @@
-"""Tests for the ship-safe quick scanner. Run: python3 -m unittest discover tests"""
+"""Tests for the vibelock quick scanner. Run: python3 -m unittest discover tests"""
 
 import base64
 import json
@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCANNER = ROOT / "skills" / "ship-safe" / "scripts" / "quick_scan.py"
+SCANNER = ROOT / "skills" / "vibelock" / "scripts" / "quick_scan.py"
 VULNERABLE_APP = ROOT / "examples" / "vulnerable-app"
 
 
