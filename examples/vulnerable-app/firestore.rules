@@ -1,0 +1,10 @@
+rules_version = '2';
+// DEMO ONLY: deliberately insecure.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // BAD: anyone on the internet can read and write everything
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

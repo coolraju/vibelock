@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Note: examples/vulnerable-app/.env.local is committed on purpose (fake values, used by tests).
